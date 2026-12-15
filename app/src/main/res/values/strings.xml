@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sound Recorder</string>
+
+    <!-- Recording controls -->
+    <string name="action_record">Start recording</string>
+    <string name="action_stop">Stop recording</string>
+    <string name="action_pause">Pause recording</string>
+    <string name="action_resume">Resume recording</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="status_idle">Ready to record</string>
+    <string name="status_recording">Recording</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_idle_hint">Tap the microphone to start</string>
+
+    <!-- Recordings list -->
+    <string name="recordings_heading">Recordings</string>
+    <plurals name="recordings_count">
+        <item quantity="one">%1$d recording</item>
+        <item quantity="other">%1$d recordings</item>
+    </plurals>
+    <string name="recording_details">%1$s · %2$s · %3$s</string>
+    <string name="empty_title">No recordings yet</string>
+    <string name="empty_body">Your recordings will appear here once you finish your first one.</string>
+
+    <!-- Row actions -->
+    <string name="action_more">More options</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_share">Share</string>
+    <string name="action_delete">Delete</string>
+    <string name="play_recording">Play</string>
+    <string name="pause_playback">Pause playback</string>
+
+    <!-- Theme -->
+    <string name="action_theme">Change theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <!-- Permissions -->
+    <string name="permission_title">Microphone access needed</string>
+    <string name="permission_body">Allow microphone access so Sound Recorder can capture audio.</string>
+    <string name="permission_action">Allow access</string>
+
+    <!-- Dialogs -->
+    <string name="rename_dialog_title">Rename recording</string>
+    <string name="rename_dialog_label">Name</string>
+    <string name="delete_dialog_title">Delete recording?</string>
+    <string name="delete_dialog_body">“%1$s” will be permanently deleted. This cannot be undone.</string>
+    <string name="delete_confirm">Delete</string>
+
+    <!-- Notification -->
+    <string name="notification_channel_name">Recording</string>
+    <string name="notification_channel_description">Shows recording controls while Sound Recorder runs in the background.</string>
+    <string name="notification_recording">Recording</string>
+    <string name="notification_paused">Recording paused</string>
+
+    <!-- Errors -->
+    <string name="error_cannot_create_file">Could not create the recording file.</string>
+    <string name="error_cannot_start">Could not start recording. The microphone may be in use.</string>
+    <string name="error_recording_too_short">That recording was too short and has been discarded.</string>
+    <string name="error_rename_failed">Could not rename that recording.</string>
+    <string name="error_delete_failed">Could not delete that recording.</string>
+    <string name="error_playback_failed">Could not play that recording.</string>
+    <string name="error_service_start">Could not start background recording.</string>
+
+    <!-- Trim -->
+    <string name="trim_action">Trim</string>
+    <string name="trim_dialog_title">Trim recording</string>
+    <string name="trim_start">Start</string>
+    <string name="trim_end">End</string>
+    <string name="trim_length">Length</string>
+    <string name="trim_save">Save copy</string>
+    <string name="trim_hint">Saves a new file. The original recording is kept.</string>
+    <string name="trim_saving">Saving copy…</string>
+    <string name="error_trim_failed">Could not trim that recording.</string>
+</resources>
