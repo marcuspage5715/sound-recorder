@@ -60,11 +60,16 @@ object RecorderEngine {
     private val _messages = MutableSharedFlow<Int>(extraBufferCapacity = 8)
     val messages: SharedFlow<Int> = _messages.asSharedFlow()
 
+    // Written under the synchronized methods below and read by the ticker
+    // coroutine on a background dispatcher, so they must be volatile.
+    @Volatile
     private var recorder: MediaRecorder? = null
     private var outputDescriptor: ParcelFileDescriptor? = null
     private var outputUri: Uri? = null
     private var ticker: Job? = null
+    @Volatile
     private var segmentStartedAt = 0L
+    @Volatile
     private var accumulatedMs = 0L
 
     /** Starts a new recording. Returns false if the microphone could not be opened. */

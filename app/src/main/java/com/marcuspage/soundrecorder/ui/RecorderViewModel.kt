@@ -107,8 +107,9 @@ class RecorderViewModel(application: Application) : AndroidViewModel(application
     /** Writes the chosen range to a new file; the original is left untouched. */
     fun trim(recording: Recording, startMs: Long, endMs: Long) {
         if (_isTrimming.value) return
+        // Set synchronously so the dialog can show its progress state at once.
+        _isTrimming.value = true
         viewModelScope.launch {
-            _isTrimming.value = true
             val trimmed = withContext(Dispatchers.IO) {
                 AudioTrimmer(getApplication()).trim(recording, startMs, endMs)
             }

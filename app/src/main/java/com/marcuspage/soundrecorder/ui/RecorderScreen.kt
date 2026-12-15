@@ -100,6 +100,7 @@ fun RecorderScreen(
     var renameTarget by remember { mutableStateOf<Recording?>(null) }
     var deleteTarget by remember { mutableStateOf<Recording?>(null) }
     var trimTarget by remember { mutableStateOf<Recording?>(null) }
+    var trimRequested by remember { mutableStateOf(false) }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions(),
@@ -197,12 +198,20 @@ fun RecorderScreen(
         TrimDialog(
             recording = target,
             isSaving = isTrimming,
-            onDismiss = { trimTarget = null },
+            onDismiss = { if (!isTrimming) trimTarget = null },
             onConfirm = { startMs, endMs ->
+                trimRequested = true
                 viewModel.trim(target, startMs, endMs)
-                trimTarget = null
             },
         )
+    }
+
+    // Keep the dialog (and its progress row) up until the cut is written.
+    LaunchedEffect(isTrimming, trimRequested) {
+        if (trimRequested && !isTrimming) {
+            trimTarget = null
+            trimRequested = false
+        }
     }
 }
 
