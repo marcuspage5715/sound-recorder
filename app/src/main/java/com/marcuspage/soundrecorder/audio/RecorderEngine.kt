@@ -63,7 +63,6 @@ object RecorderEngine {
     private var recorder: MediaRecorder? = null
     private var outputDescriptor: ParcelFileDescriptor? = null
     private var outputUri: Uri? = null
-    private var repository: RecordingsRepository? = null
     private var ticker: Job? = null
     private var segmentStartedAt = 0L
     private var accumulatedMs = 0L
@@ -114,7 +113,6 @@ object RecorderEngine {
         this.recorder = newRecorder
         this.outputDescriptor = descriptor
         this.outputUri = uri
-        this.repository = repository
         segmentStartedAt = SystemClock.elapsedRealtime()
         accumulatedMs = 0L
         _state.value = State(status = Status.RECORDING)
@@ -147,7 +145,7 @@ object RecorderEngine {
      * saved file, or null when nothing usable was captured.
      */
     @Synchronized
-    fun stop(): Uri? {
+    fun stop(context: Context): Uri? {
         val active = recorder ?: return null
         recorder = null
         stopTicker()
@@ -158,9 +156,8 @@ object RecorderEngine {
         outputDescriptor = null
 
         val uri = outputUri
-        val repository = repository
+        val repository = RecordingsRepository(context)
         outputUri = null
-        this.repository = null
         segmentStartedAt = 0L
         accumulatedMs = 0L
         _state.value = State()
@@ -169,11 +166,11 @@ object RecorderEngine {
         if (!stoppedCleanly) {
             // MediaRecorder.stop() throws when no audio was written; the
             // half-written row must not be left behind.
-            repository?.deleteBlocking(uri)
+            repository.deleteBlocking(uri)
             postMessage(R.string.error_recording_too_short)
             return null
         }
-        repository?.finalizeRecording(uri)
+        repository.finalizeRecording(uri)
         return uri
     }
 

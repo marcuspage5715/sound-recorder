@@ -5,7 +5,8 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-private val dateFormatter: DateTimeFormatter =
+// Built per call so a locale change while the app is running is picked up.
+private fun dateFormatter(): DateTimeFormatter =
     DateTimeFormatter.ofPattern("d MMM yyyy, HH:mm", Locale.getDefault())
 
 /**
@@ -34,4 +35,4 @@ fun formatFileSize(bytes: Long): String = when {
 
 /** Formats a MediaStore `DATE_ADDED` value (epoch seconds) for display. */
 fun formatDate(epochSeconds: Long): String =
-    Instant.ofEpochSecond(epochSeconds).atZone(ZoneId.systemDefault()).format(dateFormatter)
+    Instant.ofEpochSecond(epochSeconds).atZone(ZoneId.systemDefault()).format(dateFormatter())

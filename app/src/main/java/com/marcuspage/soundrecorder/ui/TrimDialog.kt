@@ -54,6 +54,10 @@ fun TrimDialog(
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 )
 
+                // The value-based overload is deprecated in favour of
+                // RangeSliderState, but it is the one whose gesture handling is
+                // verified on device; the state overload is a follow-up.
+                @Suppress("DEPRECATION")
                 RangeSlider(
                     value = selection,
                     onValueChange = { selection = it },

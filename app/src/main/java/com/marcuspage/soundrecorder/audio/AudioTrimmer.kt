@@ -87,7 +87,15 @@ class AudioTrimmer(private val context: Context) {
 
                 if (sampleTimeUs >= startUs) {
                     if (offsetUs < 0L) offsetUs = sampleTimeUs
-                    bufferInfo.set(0, size, sampleTimeUs - offsetUs, extractor.sampleFlags)
+                    // MediaExtractor and MediaCodec use different flag types
+                    // for the same meaning, so translate rather than copy.
+                    val bufferFlags =
+                        if (extractor.sampleFlags and MediaExtractor.SAMPLE_FLAG_SYNC != 0) {
+                            MediaCodec.BUFFER_FLAG_KEY_FRAME
+                        } else {
+                            0
+                        }
+                    bufferInfo.set(0, size, sampleTimeUs - offsetUs, bufferFlags)
                     muxer.writeSampleData(outputTrack, buffer, bufferInfo)
                     samplesWritten++
                 }

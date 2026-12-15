@@ -1,5 +1,7 @@
 [versions]
 agp = "9.5.3"
+# Must match the Kotlin Gradle plugin that AGP 9.5 uses for its built-in Kotlin
+# support (2.2.10); a newer Compose compiler plugin would not load.
 kotlin = "2.2.10"
 composeBom = "2026.12.00"
 coreKtx = "1.19.1"

@@ -77,7 +77,7 @@ class RecorderService : Service() {
             }
 
             ACTION_STOP -> {
-                RecorderEngine.stop()
+                RecorderEngine.stop(this)
                 stopSelf()
             }
 
@@ -97,7 +97,7 @@ class RecorderService : Service() {
 
     override fun onDestroy() {
         // Never leave the microphone open, even if the system tears us down.
-        RecorderEngine.stop()
+        RecorderEngine.stop(this)
         scope.cancel()
         super.onDestroy()
     }
