@@ -22,7 +22,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
             SoundRecorderTheme(themeMode = themeMode) {
-                RecorderScreen(viewModel = viewModel)
+                RecorderScreen(
+                    viewModel = viewModel,
+                    // Closes the task and drops it from recents. A running
+                    // recording is unaffected: its service outlives the screen.
+                    onExit = { finishAndRemoveTask() },
+                )
             }
         }
     }

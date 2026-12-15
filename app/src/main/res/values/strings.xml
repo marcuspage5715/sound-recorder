@@ -74,4 +74,9 @@
     <string name="trim_hint">Saves a new file. The original recording is kept.</string>
     <string name="trim_saving">Saving copy…</string>
     <string name="error_trim_failed">Could not trim that recording.</string>
+    <!-- Exit -->
+    <string name="exit_action">Exit</string>
+    <string name="exit_dialog_title">Recording in progress</string>
+    <string name="exit_dialog_body">The recording keeps going in the background. Use the notification to stop it when you are done.</string>
+    <string name="exit_confirm">Exit anyway</string>
 </resources>

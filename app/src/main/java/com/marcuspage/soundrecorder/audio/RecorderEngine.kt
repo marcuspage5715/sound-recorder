@@ -165,18 +165,27 @@ object RecorderEngine {
         outputUri = null
         segmentStartedAt = 0L
         accumulatedMs = 0L
-        _state.value = State()
 
-        if (uri == null) return null
-        if (!stoppedCleanly) {
-            // MediaRecorder.stop() throws when no audio was written; the
-            // half-written row must not be left behind.
-            repository.deleteBlocking(uri)
-            postMessage(R.string.error_recording_too_short)
-            return null
+        var savedUri: Uri? = null
+        when {
+            uri == null -> Unit
+            !stoppedCleanly -> {
+                // MediaRecorder.stop() throws when no audio was written; the
+                // half-written row must not be left behind.
+                repository.deleteBlocking(uri)
+                postMessage(R.string.error_recording_too_short)
+            }
+            else -> {
+                repository.finalizeRecording(uri)
+                savedUri = uri
+            }
         }
-        repository.finalizeRecording(uri)
-        return uri
+
+        // Emitted last on purpose: the UI reloads the list when it sees IDLE,
+        // and a recording that is still marked pending is filtered out of that
+        // query, so publishing the row has to happen first.
+        _state.value = State()
+        return savedUri
     }
 
     fun postMessage(@StringRes messageRes: Int) {

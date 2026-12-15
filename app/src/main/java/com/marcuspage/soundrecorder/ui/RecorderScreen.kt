@@ -84,6 +84,7 @@ import com.marcuspage.soundrecorder.util.formatFileSize
 @Composable
 fun RecorderScreen(
     viewModel: RecorderViewModel,
+    onExit: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -101,6 +102,7 @@ fun RecorderScreen(
     var deleteTarget by remember { mutableStateOf<Recording?>(null) }
     var trimTarget by remember { mutableStateOf<Recording?>(null) }
     var trimRequested by remember { mutableStateOf(false) }
+    var showExitDialog by remember { mutableStateOf(false) }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions(),
@@ -128,6 +130,11 @@ fun RecorderScreen(
             RecorderTopBar(
                 themeMode = themeMode,
                 onThemeSelected = viewModel::setThemeMode,
+                onExit = {
+                    // Leaving the screen never stops a recording: the service
+                    // keeps capturing until STOP is pressed.
+                    if (recorderState.isActive) showExitDialog = true else onExit()
+                },
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -206,6 +213,29 @@ fun RecorderScreen(
         )
     }
 
+    if (showExitDialog) {
+        AlertDialog(
+            onDismissRequest = { showExitDialog = false },
+            title = { Text(text = stringResource(R.string.exit_dialog_title)) },
+            text = { Text(text = stringResource(R.string.exit_dialog_body)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showExitDialog = false
+                        onExit()
+                    },
+                ) {
+                    Text(text = stringResource(R.string.exit_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showExitDialog = false }) {
+                    Text(text = stringResource(R.string.action_cancel))
+                }
+            },
+        )
+    }
+
     // Keep the dialog (and its progress row) up until the cut is written.
     LaunchedEffect(isTrimming, trimRequested) {
         if (trimRequested && !isTrimming) {
@@ -220,8 +250,10 @@ fun RecorderScreen(
 private fun RecorderTopBar(
     themeMode: ThemeMode,
     onThemeSelected: (ThemeMode) -> Unit,
+    onExit: () -> Unit,
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
+    var exitMenuExpanded by remember { mutableStateOf(false) }
 
     TopAppBar(
         title = { Text(text = stringResource(R.string.app_name)) },
@@ -258,6 +290,32 @@ private fun RecorderTopBar(
                             },
                         )
                     }
+                }
+            }
+            Box {
+                IconButton(onClick = { exitMenuExpanded = true }) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_more_vert),
+                        contentDescription = stringResource(R.string.action_more),
+                    )
+                }
+                DropdownMenu(
+                    expanded = exitMenuExpanded,
+                    onDismissRequest = { exitMenuExpanded = false },
+                ) {
+                    DropdownMenuItem(
+                        text = { Text(text = stringResource(R.string.exit_action)) },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_exit),
+                                contentDescription = null,
+                            )
+                        },
+                        onClick = {
+                            exitMenuExpanded = false
+                            onExit()
+                        },
+                    )
                 }
             }
         },
